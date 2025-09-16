@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloody Red & Golden Text</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Old English Text MT", Blackletter, "Gothic", serif;
+    }
+
+    /* Background video */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(1.1) contrast(1.1) saturate(1.2);
+      z-index: -2;
+    }
+
+    /* Glitter container */
+    .glitter {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .sparkle {
+      position: absolute;
+      background: radial-gradient(circle, #fff8c6, #ffd700, #ffcc00, transparent);
+      border-radius: 50%;
+      opacity: 0.9;
+      top: -10px;
+      animation-name: fall, twinkle;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes fall {
+      0% { top: -10px; }
+      100% { top: 110vh; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.3); }
+    }
+
+    /* Content styling */
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 50px;
+      text-align: center;
+    }
+
+    /* Bloody red shiny text */
+    .red-text {
+    font-size: 4rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #4B0000, #800000, #A50000, #4B0000); /* Darker reds */
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 2px black)
+            drop-shadow(-2px -2px 2px black);
+    animation: shine 5s linear infinite, float 3s ease-in-out infinite;
+}
+
+
+    /* 3D effect for 10K */
+    .highlight {
+      font-size: 5rem;
+      font-weight: bold;
+      color: #FFD700;
+      text-shadow: 
+        1px 1px 0 #b8860b,
+        2px 2px 0 #b8860b,
+        3px 3px 0 #8b6508,
+        4px 4px 0 #5c4305,
+        0 0 20px #ffcc00,
+        0 0 40px #ff9900;
+      animation: pulse 2s infinite alternate;
+    }
+
+    /* Bigger emojis */
+    .emoji {
+      font-size: 5rem;
+    }
+
+    /* Shine effect */
+    @keyframes shine {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* Floating effect */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Pulse for 10K */
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.15); opacity: 0.95; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background video -->
+  <video autoplay muted loop playsinline class="video-bg">
+    <source src="pir.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Glitter layer -->
+  <div class="glitter"></div>
+
+  <!-- Foreground content -->
+  <div class="content">
+    <h1>
+      <span class="emoji">☠</span> 
+      <span class="red-text">Congratulations You Have Won</span> 
+      <span class="highlight">10K</span> 
+      <span class="emoji">☠</span>
+    </h1>
+  </div>
+
+  <script>
+    // Generate glitter particles
+    const glitterContainer = document.querySelector('.glitter');
+    for (let i = 0; i < 150; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      const size = 3 + Math.random() * 6;
+      sparkle.style.width = size + 'px';
+      sparkle.style.height = size + 'px';
+      sparkle.style.left = Math.random() * 100 + 'vw';
+      sparkle.style.animationDuration =
+        (4 + Math.random() * 6) + 's, ' +   // fall duration
+        (1 + Math.random() * 2) + 's';      // twinkle duration
+      sparkle.style.animationDelay =
+        (Math.random() * 5) + 's, ' +       // fall delay
+        (Math.random() * 2) + 's';          // twinkle delay
+      glitterContainer.appendChild(sparkle);
+    }
+  </script>
+</body>
+</html>
