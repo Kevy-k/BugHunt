@@ -20,7 +20,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/solarized.min.css"
     />
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
     <style>
       body {
         background: #1e1e2e;
@@ -41,7 +43,7 @@
         text-align: left;
       }
       #codearea {
-        width: 800px; /* fixed width */
+        width: 540px; /* fixed width */
         height: 700px; /* fixed height */
         border: 2px solid #444;
         border-radius: 10px;
@@ -50,18 +52,30 @@
         margin: 0, auto;
         text-align: center;
         display: none;
-        background-image: url("wallpaper4.png");
+        background-image: url("codearea.png");
         background-size: cover;
+        background-repeat: no-repeat;
         background-position: center;
+
         opacity: 0.8;
       }
-      h2 {
-        color: rgb(255, 255, 255);
-        text-align: justify;
-        padding-left: 10px;
-        font-size: 20px;
-        text-shadow: #1e1e2e;
-      }
+     h2 {
+  /* 1. Apply the ancient font */
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem; /* Larger for more impact */
+  
+  /* 2. Use a less saturated, "tarnished" gold color */
+  color: #f8e700; /* DarkGoldenRod hex code */
+  
+  /* 3. Create a multi-layer shadow for an embossed/glowing effect */
+  text-shadow: 
+    1px 1px 2px #000000,   /* Sharp inner black shadow for depth */
+    0 0 10px #DAA520,  /* Softer golden glow */
+    0 0 5px #000000;   /* Subtle outer black aura */
+
+  text-align: center;
+  margin-top: 1.2rem;
+}
       #startBtn {
         text-align: center;
         margin-left: 30px;
@@ -84,14 +98,22 @@
         display: block;
       }
       p {
-        padding-left: 10px;
+        margin-top: -1.3rem;
+        text-align: center;
         font-size: 14px;
         font-weight: bold;
+        color: #000000;
       }
       #timer {
+        margin-top: 2rem;
         font-size: 25px;
-        color: #ffffff;
+        color: #33d10c;
         font-weight: bold;
+        text-shadow: 
+    1px 1px 2px #000000,   /* Sharp inner black shadow for depth */
+    0 0 10px #ae0a0a,  /* Softer golden glow */
+    0 0 5px #000000;
+
       }
       /* Container for the video */
       .video-background {
@@ -153,8 +175,8 @@
 
     <div id="codearea">
       <div class="mode-label">
-        <h2>Find & Fix 🐛</h2>
-        <p>Language: JavaScript</p>
+        <h2>Find & Fix</h2>
+        <p>JavaScript</p>
         <p id="timer">20s</p>
       </div>
       <textarea name="t1" id="editor" rows="10" cols="10"> </textarea>
@@ -220,16 +242,18 @@
 
       submitBtn.disabled = false;
       timeLeft = 20;
-      timerDisplay.textContent = "01:00";
-
+      timerDisplay.textContent = "0:20";
+      timerDisplay.style.color="green";
       timer = setInterval(() => {
         const m = Math.floor(timeLeft / 60);
         const s = timeLeft % 60;
         timerDisplay.textContent = `${m}:${s < 10 ? "0" : ""}${s}`;
-
+        if(timeLeft<=10){
+          timerDisplay.style.color="red";
+        }
         if (timeLeft <= 0) {
           clearInterval(timer);
-          timerDisplay.textContent = "⏰ Time's Up!";
+          timerDisplay.textContent = "❌ Time's Up! ❌";
           submitBtn.disabled = true;
           editor.setOption("readOnly", true);
 
@@ -250,8 +274,9 @@
         const unsortedArray = [5, 1, 4, 2, 8];
         const sortedArray = bubbleSort(unsortedArray);
         const expectedArray = [1, 2, 4, 5, 8];
-        const bubbleSortCorrect = JSON.stringify(sortedArray) === JSON.stringify(expectedArray);
-        let testCase = bubbleSortCorrect
+        const bubbleSortCorrect =
+          JSON.stringify(sortedArray) === JSON.stringify(expectedArray);
+        let testCase = bubbleSortCorrect;
         if (testCase) {
           // timerDisplay.textContent = "✅ Correct!";
           window.location.href = "pirate.html";
